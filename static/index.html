@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>會議調查管理系統 Meeting Survey System</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<!-- FullCalendar 6.x 的 CSS 已內建於下方 index.global.min.js，不需另外載入 CSS -->
+
+<!-- 自訂樣式 -->
+<link href="css/layout.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="css/dark.css" rel="stylesheet" id="darkThemeLink" disabled>
+</head>
+<body>
+
+<!-- ===================== Loading 遮罩 ===================== -->
+<div id="globalLoading" class="global-loading d-none">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<!-- ===================== Topbar ===================== -->
+<nav class="navbar navbar-expand topbar shadow-sm">
+  <div class="container-fluid">
+    <button id="sidebarToggle" class="btn btn-outline-secondary btn-sm me-2">
+      <i class="bi bi-list"></i>
+    </button>
+    <span class="navbar-brand fw-bold d-flex align-items-center">
+      <img src="assets/logo-tycg.jpg" alt="桃園市政府" class="topbar-logo me-2">
+      <img src="assets/logo-dwr.png" alt="桃園市政府水務局" class="topbar-logo me-2">
+      <i class="bi bi-calendar2-check"></i> 會議調查管理系統
+    </span>
+    <span class="text-muted small ms-2 d-none d-md-inline">創建者：HHHuang</span>
+
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <button id="darkModeToggle" class="btn btn-outline-secondary btn-sm" title="切換深色模式">
+        <i class="bi bi-moon-stars"></i>
+      </button>
+      <span class="text-muted small d-none d-md-inline" id="currentUserLabel">
+        <i class="bi bi-person-circle"></i> 管理員
+      </span>
+      <button id="logoutBtn" class="btn btn-outline-danger btn-sm">
+        <i class="bi bi-box-arrow-right"></i> 登出
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="app-wrapper">
+
+  <!-- ===================== Sidebar ===================== -->
+  <aside id="sidebar" class="sidebar">
+    <ul class="nav flex-column sidebar-nav" id="sidebarMenu">
+      <li class="nav-item">
+        <a class="nav-link" href="#/dashboard" data-route="dashboard">
+          <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#/attendees" data-route="attendees">
+          <i class="bi bi-people"></i> <span>出席者管理</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#/meetingrooms" data-route="meetingrooms">
+          <i class="bi bi-building"></i> <span>會議室管理</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#/contacts" data-route="contacts">
+          <i class="bi bi-person-lines-fill"></i> <span>會議窗口</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#/meetings" data-route="meetings">
+          <i class="bi bi-calendar-plus"></i> <span>建立會議</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#/survey" data-route="survey">
+          <i class="bi bi-clipboard-check"></i> <span>調查管理</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#/statistics" data-route="statistics">
+          <i class="bi bi-bar-chart-line"></i> <span>統計報表</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#/settings" data-route="settings">
+          <i class="bi bi-gear"></i> <span>系統設定</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- ===================== 主內容區 ===================== -->
+  <main id="mainContent" class="main-content">
+    <!-- 各 Module 會將內容渲染於此 -->
+    <div id="pageContainer"></div>
+  </main>
+</div>
+
+<!-- ===================== 共用 Modal ===================== -->
+<div class="modal fade" id="commonModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="commonModalTitle">標題</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="commonModalBody">
+        <!-- 動態表單內容 -->
+      </div>
+      <div class="modal-footer" id="commonModalFooter">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+        <button type="button" class="btn btn-primary" id="commonModalSaveBtn">儲存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Toast 容器 ===================== -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<!-- ===================== JS 套件 ===================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<!-- QRCode 產生元件（本機檔案，不依賴外部 CDN，避免機關內部網路限制外部資源時無法使用） -->
+<script src="js/vendor/qrcode.min.js"></script>
+
+<!-- ===================== 系統核心程式（傳統 script，支援 file:// 直接開啟） =====================
+     注意：載入順序有嚴格依賴關係，請勿調整：
+     config -> utils -> db -> router -> scheduler -> app（app.js 會啟動整個系統）
+     modules/scheduler.js 為例外：需在系統啟動當下就執行到期提醒檢查，
+     不能等使用者切換頁面才由 router 動態載入，因此直接於此處提前載入。
+     其餘 modules/*.js 仍由 router.js 於切換頁面時動態載入，不在此列出 -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/db.js"></script>
+<script src="js/router.js"></script>
+<script src="modules/scheduler.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* ============================================================
+   dark.css - 深色模式覆蓋樣式
+   透過 <link id="darkThemeLink" disabled> 切換啟用/停用
+   ============================================================ */
+
+body {
+  background-color: #14181f !important;
+  color: #e6e6e6 !important;
+}
+
+.topbar,
+.sidebar,
+.card,
+.modal-content,
+.toast {
+  background-color: #1c222c !important;
+  color: #e6e6e6 !important;
+}
+
+.sidebar-nav .nav-link {
+  color: #c9d1d9 !important;
+}
+
+.sidebar-nav .nav-link.active,
+.sidebar-nav .nav-link:hover {
+  background-color: #2563eb !important;
+  color: #fff !important;
+}
+
+.table {
+  color: #e6e6e6 !important;
+}
+
+.table thead th {
+  color: #9aa4b2 !important;
+}
+
+.card-header {
+  border-bottom-color: rgba(255,255,255,0.08) !important;
+}
+
+.form-control,
+.form-select {
+  background-color: #232a35 !important;
+  color: #e6e6e6 !important;
+  border-color: #333c4a !important;
+}
+
+.global-loading {
+  background: rgba(0,0,0,0.5) !important;
+}
+
+.empty-state {
+  color: #6b7280 !important;
+}

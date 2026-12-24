@@ -1,0 +1,145 @@
+/* ============================================================
+   layout.css - 系統版面配置（Sidebar / Topbar / RWD）
+   ============================================================ */
+
+:root {
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+  --topbar-height: 64px;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  height: var(--topbar-height);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: var(--bs-body-bg);
+}
+
+.topbar .navbar-brand {
+  font-size: 1.1rem;
+}
+
+.topbar-logo {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---------- 公開頁面 LOGO（respond.js／checkin.js 共用）---------- */
+.respond-header-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---------- 主結構 wrapper ---------- */
+.app-wrapper {
+  display: flex;
+  padding-top: var(--topbar-height);
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  position: fixed;
+  top: var(--topbar-height);
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  z-index: 1020;
+  transition: width 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar.collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+.sidebar.collapsed .sidebar-nav span {
+  display: none;
+}
+
+.sidebar-nav {
+  padding: 0.75rem 0.5rem;
+}
+
+.sidebar-nav .nav-link {
+  border-radius: 0.5rem;
+  margin-bottom: 0.25rem;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.sidebar-nav .nav-link i {
+  font-size: 1.1rem;
+  width: 1.4rem;
+  text-align: center;
+}
+
+.sidebar-nav .nav-link.active {
+  font-weight: 600;
+}
+
+/* ---------- 主內容區 ---------- */
+.main-content {
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  padding: 1.25rem 1.5rem 2.5rem;
+  transition: margin-left 0.2s ease, width 0.2s ease;
+}
+
+.sidebar.collapsed ~ .main-content,
+.app-wrapper.sidebar-collapsed .main-content {
+  margin-left: var(--sidebar-collapsed-width);
+  width: calc(100% - var(--sidebar-collapsed-width));
+}
+
+/* ---------- Loading 遮罩 ---------- */
+.global-loading {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+/* ---------- 公開頁面模式（respond.js 出席者填答頁）---------- */
+body.public-view .topbar,
+body.public-view .sidebar {
+  display: none;
+}
+body.public-view .app-wrapper {
+  padding-top: 1.25rem;
+}
+body.public-view .main-content {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* ---------- RWD：小螢幕收合側邊欄 ---------- */
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+}

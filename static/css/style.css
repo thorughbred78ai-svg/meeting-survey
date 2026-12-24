@@ -1,0 +1,147 @@
+/* ============================================================
+   style.css - 主要視覺樣式（AdminLTE 風格）
+   ============================================================ */
+
+body {
+  background-color: #f4f6f9;
+  font-family: "Microsoft JhengHei", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- 頁面標題區 ---------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.page-header h4 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.page-header .breadcrumb {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- 統計小卡片（Dashboard） ---------- */
+.stat-card {
+  border: none;
+  border-radius: 0.75rem;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+.stat-card .stat-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.5rem;
+  font-size: 2.75rem;
+  opacity: 0.35;
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.stat-card-clickable {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.stat-card-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.notification-item {
+  transition: background-color 0.15s ease;
+}
+.notification-item:hover {
+  background-color: rgba(37, 99, 235, 0.06);
+}
+
+.stat-card.bg-today   { background: linear-gradient(135deg,#3b82f6,#2563eb); }
+.stat-card.bg-pending  { background: linear-gradient(135deg,#f59e0b,#d97706); }
+.stat-card.bg-progress { background: linear-gradient(135deg,#8b5cf6,#7c3aed); }
+.stat-card.bg-done    { background: linear-gradient(135deg,#10b981,#059669); }
+
+/* ---------- 一般卡片 ---------- */
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.card-header {
+  background-color: transparent;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  font-weight: 600;
+}
+
+/* ---------- 表格 ---------- */
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.row-actions .btn {
+  padding: 0.2rem 0.5rem;
+}
+
+/* ---------- 狀態徽章 ---------- */
+.badge-status-pending  { background-color: #f59e0b; }
+.badge-status-progress { background-color: #8b5cf6; }
+.badge-status-done     { background-color: #10b981; }
+.badge-status-cancel   { background-color: #6c757d; }
+
+/* ---------- TODO 標記 ---------- */
+.todo-badge {
+  font-size: 0.7rem;
+  vertical-align: middle;
+  margin-left: 0.4rem;
+}
+
+/* ---------- 空狀態 ---------- */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #9aa0a6;
+}
+.empty-state i {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- 登入畫面 ---------- */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,#1e3a8a,#2563eb);
+}
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 1rem;
+}

@@ -23,8 +23,6 @@ const STORES: &[&str] = &[
 const MAX_BODY: usize = 10 * 1024 * 1024;
 
 static FILES: &[(&str, &[u8])] = &[
-    ("assets/logo-dwr.png", include_bytes!("../static/assets/logo-dwr.png")), 
-    ("assets/logo-tycg.jpg", include_bytes!("../static/assets/logo-tycg.jpg")), 
     ("css/dark.css", include_bytes!("../static/css/dark.css")), 
     ("css/layout.css", include_bytes!("../static/css/layout.css")), 
     ("css/style.css", include_bytes!("../static/css/style.css")), 

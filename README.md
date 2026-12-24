@@ -12,7 +12,7 @@
 
 ```
 src/main.rs     Rust axum 服務（靜態檔案 + /api/stores CRUD）
-static/         前端（index.html、css/、js/、modules/、assets/）
+static/         前端（index.html、css/、js/、modules/）
 data/           執行期資料（gitignore，不入版控）
 ```
 
@@ -68,4 +68,4 @@ store 白名單：`attendees`、`meetingRooms`、`contacts`、`meetings`、`surv
 
 - 前端 Bootstrap/Chart.js/FullCalendar/SheetJS 走 CDN，需網路；QRCode 元件為本機檔案
 - 種子範例資料（出席者/窗口等）為示範用假資料（example.gov.tw），首次啟動自動寫入，可自行刪除
-- `static/assets/` 機關 logo 商標歸原機關（桃園市政府/水務局）所有，程式碼 MIT 授權不及於商標；再散布請自行評估移除或取得授權
+- 原機關標誌（LOGO）已移除，頁首改以文字標題呈現；本 repo 不含任何機關商標圖檔

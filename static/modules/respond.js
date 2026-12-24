@@ -80,17 +80,6 @@
     return found ? found.label : col;
   }
 
-  /**
-   * 產生標頭雙 LOGO HTML（與 Topbar 一致，供填答頁兩階段畫面共用）
-   * @returns {string}
-   */
-  function renderHeaderLogos() {
-    return `
-      <img src="assets/logo-tycg.jpg" alt="桃園市政府" class="respond-header-logo me-1">
-      <img src="assets/logo-dwr.png" alt="桃園市政府水務局" class="respond-header-logo me-2">
-    `;
-  }
-
   class RespondModule {
     constructor() {
       this.container = document.getElementById('pageContainer');
@@ -193,8 +182,6 @@
         <div class="d-flex justify-content-center py-3">
           <div class="card" style="max-width:480px; width:100%;">
             <div class="card-header d-flex align-items-center gap-2">
-              <img src="assets/logo-tycg.jpg" alt="桃園市政府" class="respond-header-logo">
-              <img src="assets/logo-dwr.png" alt="桃園市政府水務局" class="respond-header-logo">
               <span>出席意願調查</span>
             </div>
             <div class="card-body">
@@ -235,8 +222,6 @@
           <div class="card" style="max-width:680px; width:100%;">
             <div class="card-header d-flex justify-content-between align-items-center">
               <span class="d-flex align-items-center gap-2">
-                <img src="assets/logo-tycg.jpg" alt="桃園市政府" class="respond-header-logo">
-                <img src="assets/logo-dwr.png" alt="桃園市政府水務局" class="respond-header-logo">
                 <span>出席意願調查</span>
               </span>
               <button type="button" class="btn btn-sm btn-outline-secondary" id="backToNameBtn"><i class="bi bi-arrow-left"></i> 重新輸入姓名</button>
@@ -513,7 +498,6 @@
         <div class="d-flex justify-content-center py-3">
           <div class="card" style="max-width:640px; width:100%;">
             <div class="card-header d-flex align-items-center gap-2">
-              ${renderHeaderLogos()}
               <span>請再次確認您的填答內容</span>
             </div>
             <div class="card-body">

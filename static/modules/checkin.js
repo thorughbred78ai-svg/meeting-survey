@@ -178,8 +178,6 @@
           <div class="card" style="max-width:640px; width:100%;">
             <div class="card-header d-flex justify-content-between align-items-center">
               <span class="d-flex align-items-center gap-2">
-                <img src="assets/logo-tycg.jpg" alt="桃園市政府" class="respond-header-logo">
-                <img src="assets/logo-dwr.png" alt="桃園市政府水務局" class="respond-header-logo">
                 <span>現場簽到</span>
               </span>
               <button type="button" class="btn btn-sm btn-outline-secondary" id="viewStatusBtn"><i class="bi bi-list-check"></i> 簽到狀況</button>

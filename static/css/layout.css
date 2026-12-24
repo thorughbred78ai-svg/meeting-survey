@@ -28,19 +28,6 @@ html, body {
   font-size: 1.1rem;
 }
 
-.topbar-logo {
-  height: 46px;
-  width: auto;
-  object-fit: contain;
-}
-
-/* ---------- 公開頁面 LOGO（respond.js／checkin.js 共用）---------- */
-.respond-header-logo {
-  height: 28px;
-  width: auto;
-  object-fit: contain;
-}
-
 /* ---------- 主結構 wrapper ---------- */
 .app-wrapper {
   display: flex;

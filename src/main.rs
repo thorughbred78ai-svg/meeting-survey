@@ -168,6 +168,69 @@ async fn static_file(Path(path): Path<String>) -> Response {
 
 async fn index() -> Response { static_file(Path(String::new())).await }
 
+
+// --- systemd socket activation + idle exit (no extra dependencies) ---
+// When started via a .socket unit, systemd passes the listening socket as
+// fd 3 and sets LISTEN_FDS>=1; otherwise we bind the address ourselves.
+// After IDLE_TIMEOUT_SECS (default 600, 0 = disabled) with no requests the
+// process exits and the socket unit re-activates it on the next connection.
+static LAST_ACTIVITY: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+fn now_secs() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
+async fn track_activity(req: axum::extract::Request, next: axum::middleware::Next) -> Response {
+    LAST_ACTIVITY.store(now_secs(), std::sync::atomic::Ordering::Relaxed);
+    let resp = next.run(req).await;
+    LAST_ACTIVITY.store(now_secs(), std::sync::atomic::Ordering::Relaxed);
+    resp
+}
+
+fn spawn_idle_exit(service: &'static str) {
+    let timeout: u64 = std::env::var("IDLE_TIMEOUT_SECS")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(600);
+    LAST_ACTIVITY.store(now_secs(), std::sync::atomic::Ordering::Relaxed);
+    if timeout == 0 {
+        return;
+    }
+    std::thread::spawn(move || loop {
+        std::thread::sleep(std::time::Duration::from_secs(1));
+        let last = LAST_ACTIVITY.load(std::sync::atomic::Ordering::Relaxed);
+        if now_secs().saturating_sub(last) >= timeout {
+            println!(
+                "{service} idle for {timeout}s, exiting (socket activation restarts on next request)"
+            );
+            std::process::exit(0);
+        }
+    });
+}
+
+async fn make_listener(addr: &str) -> tokio::net::TcpListener {
+    let listen_fds: i32 = std::env::var("LISTEN_FDS")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(0);
+    if listen_fds >= 1 {
+        use std::os::unix::io::FromRawFd;
+        // SAFETY: systemd socket activation passes the listening socket as fd 3.
+        let std_listener = unsafe { std::net::TcpListener::from_raw_fd(3) };
+        std_listener
+            .set_nonblocking(true)
+            .expect("set_nonblocking failed");
+        tokio::net::TcpListener::from_std(std_listener).expect("from_std failed")
+    } else {
+        tokio::net::TcpListener::bind(addr)
+            .await
+            .expect("bind failed")
+    }
+}
+
 #[tokio::main]
 async fn main() {
     let port: u16 = std::env::var("PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(8895);
@@ -179,7 +242,12 @@ async fn main() {
         .route("/{*path}", get(static_file))
         .layer(DefaultBodyLimit::max(MAX_BODY));
     let addr = format!("127.0.0.1:{port}");
-    let listener = tokio::net::TcpListener::bind(&addr).await.expect("bind failed");
-    println!("meeting-survey listening on http://{addr}");
+    let app = app.layer(axum::middleware::from_fn(track_activity));
+    spawn_idle_exit("meeting-survey");
+    let listener = make_listener(&addr).await;
+    println!(
+        "meeting-survey listening on http://{}",
+        listener.local_addr().map(|a| a.to_string()).unwrap_or(addr)
+    );
     axum::serve(listener, app).await.expect("server failed");
 }

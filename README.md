@@ -35,21 +35,25 @@ PORT=9000 ./target/release/meeting-survey   # 自訂 port
 MEETING_SURVEY_DATA=/path/to/data ./target/release/meeting-survey  # 自訂資料目錄
 ```
 
-systemd user service 範例：
+### systemd socket activation（閒置自動停）
 
-```ini
-[Unit]
-Description=Meeting Survey System (Rust)
-After=network.target
+systemd user unit 範本見 `systemd/meeting-survey.service` 與
+`systemd/meeting-survey.socket`。平時只有 socket 在監聽 `127.0.0.1:8895`，
+第一個連線進來才啟動服務；閒置 `IDLE_TIMEOUT_SECS` 秒（預設 600）無請求，
+程序自動退出釋放資源，下次連線再由 socket 喚醒（本機實測首次喚醒約 16ms）。
 
-[Service]
-WorkingDirectory=%h/projects/meeting-survey
-ExecStart=%h/projects/meeting-survey/target/release/meeting-survey
-Restart=on-failure
-
-[Install]
-WantedBy=default.target
+```bash
+cp systemd/meeting-survey.service systemd/meeting-survey.socket ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user disable --now meeting-survey.service   # 不要 enable service 本身
+systemctl --user enable --now meeting-survey.socket
+curl http://127.0.0.1:8895/api/health                    # 觸發喚醒
 ```
+
+- `IDLE_TIMEOUT_SECS=0` 可停用閒置退出；直接執行 binary（無 socket）時
+  仍自行 bind `127.0.0.1:$PORT`，行為不變。
+- 若要改回常駐：先 `systemctl --user disable --now meeting-survey.socket`，
+  再 enable service，避免 socket 與服務同時 bind 同一 port。
 
 ## API
 

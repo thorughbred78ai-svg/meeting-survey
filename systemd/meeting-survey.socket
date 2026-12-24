@@ -1,0 +1,8 @@
+[Unit]
+Description=Meeting Survey System socket (8895)
+
+[Socket]
+ListenStream=127.0.0.1:8895
+
+[Install]
+WantedBy=sockets.target

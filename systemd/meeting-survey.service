@@ -1,0 +1,12 @@
+[Unit]
+Description=Meeting Survey System (Rust)
+After=network.target
+
+[Service]
+WorkingDirectory=%h/projects/meeting-survey
+ExecStart=%h/projects/meeting-survey/target/release/meeting-survey
+Environment=IDLE_TIMEOUT_SECS=600
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

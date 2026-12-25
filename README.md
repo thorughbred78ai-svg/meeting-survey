@@ -1,5 +1,11 @@
 # 會議調查管理系統 Meeting Survey System（Rust 版）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/meeting-survey)](https://github.com/thorughbred78ai-svg/meeting-survey/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+
+![主畫面截圖 Screenshot](docs/screenshot.png)
+
+**一行啟動 / Quick start：** `git clone https://github.com/thorughbred78ai-svg/meeting-survey.git && cd meeting-survey && cargo run --release`，然後開啟 <http://127.0.0.1:8895>。預編譯 binary（Linux x86_64）見 [Releases](https://github.com/thorughbred78ai-svg/meeting-survey/releases)。
+
 [繁體中文](#繁體中文) | [English](#english)
 
 ## 繁體中文

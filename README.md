@@ -89,6 +89,10 @@ store 白名單：`attendees`、`meetingRooms`、`contacts`、`meetings`、`surv
 
 全域分配器採 [mimalloc](https://github.com/microsoft/mimalloc)（feature `mimalloc`，預設啟用）；以 `cargo build --release --no-default-features` 可改回系統分配器。小型服務建議設定環境變數 `MIMALLOC_ARENA_EAGER_COMMIT=0` 降低閒置 RSS。
 
+### Telegram 查詢與推播範例
+
+Telegram 查詢與推播範例：[`telegram/`](telegram/) 內含 Python 標準函式庫 bot（指令查詢＋`/subscribe` 訂閱推播去重），token 只走環境變數、chat id 白名單，詳見 [telegram/README.md](telegram/README.md)。
+
 ## English
 
 Meeting Survey Management System: meeting creation, attendee/meeting-contact/meeting-room management, survey questionnaires, attendee responses, on-site QR code check-in, statistics reports and dashboard.
@@ -173,6 +177,10 @@ alphanumerics and `-_` (path-traversal prevention).
 ### Memory allocator
 
 The global allocator is [mimalloc](https://github.com/microsoft/mimalloc) (feature `mimalloc`, enabled by default); build with `cargo build --release --no-default-features` to return to the system allocator. For small services, setting the environment variable `MIMALLOC_ARENA_EAGER_COMMIT=0` is recommended to reduce idle RSS.
+
+### Telegram query & push example
+
+Telegram query & push example: [`telegram/`](telegram/) contains a standard-library Python bot (command queries plus `/subscribe` subscription pushes with dedup); token via environment only, chat-ID allow-list — see [telegram/README.md](telegram/README.md).
 
 <!-- related-projects -->
 ## AI Agent / Skill / MCP

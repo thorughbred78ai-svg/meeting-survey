@@ -1,10 +1,14 @@
 # 會議調查管理系統 Meeting Survey System（Rust 版）
 
+[繁體中文](#繁體中文) | [English](#english)
+
+## 繁體中文
+
 會議調查管理系統：會議建立、出席者/會議窗口/會議室管理、調查問卷、出席者填答、現場 QRCode 簽到、統計報表與儀表板。
 
 **創作者：HHHuang**，MIT 授權（見 [LICENSE](LICENSE)）。
 
-## 架構
+### 架構
 
 - Rust axum 單一服務，前端靜態檔案（HTML/CSS/JS 模組）內嵌 binary
 - 原純前端 IndexedDB 資料層改走後端 API，資料以 JSON 存於伺服器 `data/{store}.json`（原子寫入）
@@ -12,11 +16,11 @@
 
 ```
 src/main.rs     Rust axum 服務（靜態檔案 + /api/stores CRUD）
-static/         前端（index.html、css/、js/、modules/）
+static/         前端（index.html、css/、js/（含 i18n.js 雙語切換）、modules/）
 data/           執行期資料（gitignore，不入版控）
 ```
 
-## 功能
+### 功能
 
 - Dashboard 儀表板（統計卡、Chart.js 圖表、通知）
 - 出席者管理、會議室管理、會議窗口：完整 CRUD + 搜尋
@@ -24,9 +28,10 @@ data/           執行期資料（gitignore，不入版控）
 - 調查管理：問卷 CRUD、題目編輯、回收統計
 - 出席者填答頁（調查連結存取）、現場簽到頁（QRCode/連結存取）
 - 統計報表、報表中心、系統設定、深色模式、RWD
+- 繁體中文 / English 即時切換（右下角按鈕，偏好存於 localStorage；介面文字、placeholder、tooltip、結果表頭、錯誤/確認訊息、Chart.js 圖表標籤與 Excel 匯出表頭隨切換重繪；種子範例資料的人名、會議/調查標題、學經歷等專有名詞保留原文，產生的通知內容保留原文）
 - 排程到期提醒檢查；Email/登入驗證為 stub（未串接實際寄信/驗證）
 
-## 建置與執行
+### 建置與執行
 
 ```bash
 cargo build --release
@@ -35,7 +40,7 @@ PORT=9000 ./target/release/meeting-survey   # 自訂 port
 MEETING_SURVEY_DATA=/path/to/data ./target/release/meeting-survey  # 自訂資料目錄
 ```
 
-### systemd socket activation（閒置自動停）
+#### systemd socket activation（閒置自動停）
 
 systemd user unit 範本見 `systemd/meeting-survey.service` 與
 `systemd/meeting-survey.socket`。平時只有 socket 在監聽 `127.0.0.1:8895`，
@@ -55,7 +60,7 @@ curl http://127.0.0.1:8895/api/health                    # 觸發喚醒
 - 若要改回常駐：先 `systemctl --user disable --now meeting-survey.socket`，
   再 enable service，避免 socket 與服務同時 bind 同一 port。
 
-## API
+### API
 
 | 方法 | 路徑 | 說明 |
 |---|---|---|
@@ -68,12 +73,97 @@ curl http://127.0.0.1:8895/api/health                    # 觸發喚醒
 
 store 白名單：`attendees`、`meetingRooms`、`contacts`、`meetings`、`surveys`、`responses`、`settings`、`checkins`；id 僅允許英數字與 `-_`（防路徑穿越）。
 
-## 注意事項
+### 注意事項
 
 - 前端 Bootstrap/Chart.js/FullCalendar/SheetJS 走 CDN，需網路；QRCode 元件為本機檔案
 - 種子範例資料（出席者/窗口等）為示範用假資料（example.gov.tw），首次啟動自動寫入，可自行刪除
 - 原機關標誌（LOGO）已移除，頁首改以文字標題呈現；本 repo 不含任何機關商標圖檔
 
-## 記憶體分配器
+### 記憶體分配器
 
 全域分配器採 [mimalloc](https://github.com/microsoft/mimalloc)（feature `mimalloc`，預設啟用）；以 `cargo build --release --no-default-features` 可改回系統分配器。小型服務建議設定環境變數 `MIMALLOC_ARENA_EAGER_COMMIT=0` 降低閒置 RSS。
+
+## English
+
+Meeting Survey Management System: meeting creation, attendee/meeting-contact/meeting-room management, survey questionnaires, attendee responses, on-site QR code check-in, statistics reports and dashboard.
+
+**Creator: HHHuang**, MIT licensed (see [LICENSE](LICENSE)).
+
+### Architecture
+
+- A single Rust axum service; frontend static files (HTML/CSS/JS modules) are embedded in the binary
+- The original pure-frontend IndexedDB data layer now goes through the backend API; data is stored as JSON in the server's `data/{store}.json` files (atomic writes)
+- Binds only to `127.0.0.1:8895`, with no login authentication (the original auth module is a stub); for local/intranet use only — add your own reverse proxy and authentication for external service
+
+```
+src/main.rs     Rust axum service (static files + /api/stores CRUD)
+static/         Frontend (index.html, css/, js/ (including i18n.js bilingual toggle), modules/)
+data/           Runtime data (gitignored, not under version control)
+```
+
+### Features
+
+- Dashboard (statistics cards, Chart.js charts, notifications)
+- Attendee management, meeting room management, meeting contacts: full CRUD + search
+- Create meetings: CRUD, linked to meeting rooms/contacts
+- Survey management: questionnaire CRUD, question editing, response statistics
+- Attendee response page (accessed via survey link), on-site check-in page (accessed via QR code/link)
+- Statistics reports, report center, system settings, dark mode, responsive design
+- Scheduled expiry-reminder checks; email/login authentication are stubs (not connected to real mail sending/authentication)
+- Traditional Chinese / English instant toggle (button at bottom right; preference stored in localStorage; interface text, placeholders, tooltips, result table headers, error/confirmation messages, Chart.js chart labels and Excel export headers redraw on switching; proper nouns in the seed demo data such as personal names, meeting/survey titles and education/experience, and generated notice content, remain in the original language)
+
+### Build and run
+
+```bash
+cargo build --release
+./target/release/meeting-survey        # http://127.0.0.1:8895
+PORT=9000 ./target/release/meeting-survey   # custom port
+MEETING_SURVEY_DATA=/path/to/data ./target/release/meeting-survey  # custom data directory
+```
+
+#### systemd socket activation (idle auto-stop)
+
+systemd user unit templates are in `systemd/meeting-survey.service` and
+`systemd/meeting-survey.socket`. Normally only the socket listens on `127.0.0.1:8895`;
+the service starts on the first connection; after `IDLE_TIMEOUT_SECS` seconds
+(default 600) with no requests, the process exits automatically to release
+resources, and the next connection wakes it via the socket (measured first
+wake-up about 16ms locally).
+
+```bash
+cp systemd/meeting-survey.service systemd/meeting-survey.socket ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user disable --now meeting-survey.service   # do not enable the service itself
+systemctl --user enable --now meeting-survey.socket
+curl http://127.0.0.1:8895/api/health                    # trigger wake-up
+```
+
+- `IDLE_TIMEOUT_SECS=0` disables idle exit; when running the binary directly
+  (without a socket) it still binds `127.0.0.1:$PORT` itself, unchanged.
+- To return to always-on: first `systemctl --user disable --now meeting-survey.socket`,
+  then enable the service, to avoid the socket and service binding the same port.
+
+### API
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/health` | Health check |
+| GET | `/api/stores/{store}` | All data in that store |
+| GET | `/api/stores/{store}/{id}` | Single record |
+| PUT | `/api/stores/{store}/{id}` | Create/update (JSON object, single record max 10MB) |
+| DELETE | `/api/stores/{store}/{id}` | Delete a single record |
+| DELETE | `/api/stores/{store}` | Clear the store |
+
+Store allowlist: `attendees`, `meetingRooms`, `contacts`, `meetings`,
+`surveys`, `responses`, `settings`, `checkins`; ids may contain only
+alphanumerics and `-_` (path-traversal prevention).
+
+### Notes
+
+- Frontend Bootstrap/Chart.js/FullCalendar/SheetJS load from CDN and need network access; the QRCode component is a local file
+- Seed demo data (attendees/contacts, etc.) is fictitious demo data (example.gov.tw), written automatically on first start and deletable
+- The original agency logo has been removed; the header now uses a text title; this repo contains no agency trademark images
+
+### Memory allocator
+
+The global allocator is [mimalloc](https://github.com/microsoft/mimalloc) (feature `mimalloc`, enabled by default); build with `cargo build --release --no-default-features` to return to the system allocator. For small services, setting the environment variable `MIMALLOC_ARENA_EAGER_COMMIT=0` is recommended to reduce idle RSS.

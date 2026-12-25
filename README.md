@@ -73,3 +73,7 @@ store 白名單：`attendees`、`meetingRooms`、`contacts`、`meetings`、`surv
 - 前端 Bootstrap/Chart.js/FullCalendar/SheetJS 走 CDN，需網路；QRCode 元件為本機檔案
 - 種子範例資料（出席者/窗口等）為示範用假資料（example.gov.tw），首次啟動自動寫入，可自行刪除
 - 原機關標誌（LOGO）已移除，頁首改以文字標題呈現；本 repo 不含任何機關商標圖檔
+
+## 記憶體分配器
+
+全域分配器採 [mimalloc](https://github.com/microsoft/mimalloc)（feature `mimalloc`，預設啟用）；以 `cargo build --release --no-default-features` 可改回系統分配器。小型服務建議設定環境變數 `MIMALLOC_ARENA_EAGER_COMMIT=0` 降低閒置 RSS。

@@ -3,6 +3,7 @@ Description=Meeting Survey System (Rust)
 After=network.target
 
 [Service]
+Environment=MIMALLOC_ARENA_EAGER_COMMIT=0
 WorkingDirectory=%h/projects/meeting-survey
 ExecStart=%h/projects/meeting-survey/target/release/meeting-survey
 Environment=IDLE_TIMEOUT_SECS=600

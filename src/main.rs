@@ -2,6 +2,13 @@
 //! 單一 axum 服務：前端靜態檔案內嵌 binary，資料以 JSON 存於 data/。
 //! 創作者：HHHuang，MIT 授權。
 
+
+// 全域記憶體分配器：mimalloc（Microsoft 維護，小體積、高效能；
+// 可用 --no-default-features 關閉，改回系統分配器）。
+#[cfg(feature = "mimalloc")]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 use axum::{
     body::Bytes,
     extract::{DefaultBodyLimit, Path},

@@ -1,3 +1,19 @@
+# Meeting Survey — Meetings, surveys and check-in in one system
+
+> **Pain point:** Meeting admin spans forms, rooms and sign-in sheets. This manages meetings, surveys, check-in, rooms and statistics.
+
+[English](#english) | [繁體中文](#zh-tw)
+
+**One-line install:** `git clone https://github.com/thorughbred78ai-svg/meeting-survey && cd meeting-survey && cargo run --release → http://127.0.0.1:8895`
+
+![screenshot](docs/screenshot.png)
+
+**Ecosystem:** [Taiwan GIS AI](https://github.com/thorughbred78ai-svg/taiwan-gis-ai) · [Gov Data MCP](https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp) · [Showcase](https://thorughbred78ai-svg.github.io/)
+
+---
+
+<a id="zh-tw"></a>
+
 # 會議調查管理系統 Meeting Survey System（Rust 版）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/meeting-survey)](https://github.com/thorughbred78ai-svg/meeting-survey/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)

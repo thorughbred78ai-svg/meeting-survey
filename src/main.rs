@@ -219,7 +219,7 @@ fn spawn_idle_exit(service: &'static str) {
     });
 }
 
-async fn make_listener(addr: &str) -> tokio::net::TcpListener {
+async fn make_listener(addr: &str) -> std::io::Result<tokio::net::TcpListener> {
     let listen_fds: i32 = std::env::var("LISTEN_FDS")
         .ok()
         .and_then(|v| v.parse().ok())
@@ -230,12 +230,10 @@ async fn make_listener(addr: &str) -> tokio::net::TcpListener {
         let std_listener = unsafe { std::net::TcpListener::from_raw_fd(3) };
         std_listener
             .set_nonblocking(true)
-            .expect("set_nonblocking failed");
-        tokio::net::TcpListener::from_std(std_listener).expect("from_std failed")
+            ?;
+        tokio::net::TcpListener::from_std(std_listener)
     } else {
-        tokio::net::TcpListener::bind(addr)
-            .await
-            .expect("bind failed")
+        tokio::net::TcpListener::bind(&addr).await
     }
 }
 
@@ -249,13 +247,16 @@ async fn main() {
         .route("/api/stores/{store}/{id}", get(get_one).put(put_one).delete(delete_one))
         .route("/{*path}", get(static_file))
         .layer(DefaultBodyLimit::max(MAX_BODY));
-    let addr = format!("127.0.0.1:{port}");
+    let addr = std::env::var("BIND_ADDR").unwrap_or_else(|_| format!("127.0.0.1:{port}"));
     let app = app.layer(axum::middleware::from_fn(track_activity));
     spawn_idle_exit("meeting-survey");
-    let listener = make_listener(&addr).await;
+    let listener = match make_listener(&addr).await {
+        Ok(v) => v,
+        Err(e) => { eprintln!("error: cannot bind {addr}: {e} (address already in use or invalid; set PORT or BIND_ADDR to a free address)"); std::process::exit(1); }
+    };
     println!(
         "meeting-survey listening on http://{}",
         listener.local_addr().map(|a| a.to_string()).unwrap_or(addr)
     );
-    axum::serve(listener, app).await.expect("server failed");
+    if let Err(e) = axum::serve(listener, app).await { eprintln!("error: server failed: {e}"); std::process::exit(1); }
 }

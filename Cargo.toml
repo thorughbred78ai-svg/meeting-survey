@@ -4,6 +4,7 @@ version = "0.1.1"
 edition = "2021"
 description = "會議調查管理系統：Rust axum 單一服務，會議/問卷/簽到/會議室/統計，後端 JSON 持久化"
 license = "MIT"
+publish = false
 
 [features]
 default = ["mimalloc"]

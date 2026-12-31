@@ -1,4 +1,4 @@
-# Meeting Survey — Meetings, surveys and check-in in one system
+# Taiwan Meeting Survey — Meetings, surveys and check-in in one system
 
 > **Pain point:** Meeting admin spans forms, rooms and sign-in sheets. This manages meetings, surveys, check-in, rooms and statistics.
 

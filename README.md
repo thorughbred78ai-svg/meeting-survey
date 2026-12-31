@@ -222,3 +222,24 @@ By default the server binds `127.0.0.1` on its default port. Set `PORT` to chang
 
 - 繁體中文：本機服務與本機資料可離線使用，但前端 CDN 資源（函式庫/字型）需連網，離線時版面或部分前端功能可能降級；需查詢上游資料的功能在斷網時無法更新，不得把舊資料視為即時狀態。本套未提供 service worker 離線快取。
 - English: The local service and local data work offline, but front-end CDN assets (libraries/fonts) need connectivity, so layout or some front-end features may degrade offline; features that query upstream data cannot update while disconnected, and stale data must not be treated as live. No service-worker offline cache is provided.
+
+## Batch C flagship parity / 旗艦比照改版 (2026-12-31, unreleased / 未發布)
+
+- 日夜主題：Primer 色票 + Linear 字體/圓角/陰影，右下角切換鈕（附加 CSS/JS，
+  不改原版面結構與操作），localStorage `hhhuang-theme`，預設跟隨系統。
+  Day/night Primer+Linear theme via additive CSS/JS; original layout/operations unchanged.
+- 六語 UI（部分翻譯）：繁體中文/English/日本語/한국어/Français/Deutsch，
+  僅 AI 狀態卡與主要文案；未譯內容維持繁中/英文並如實標示。README 另有
+  ja/ko/fr/de 摘要存根（非全文）。Six-language UI is partial, labelled honestly.
+- 本機 AI 狀態卡：`GET /api/ai/status`、`POST /api/ai/start|stop`（僅切換本服務
+  AI 閘門，不啟停共用 Ollama）；負載/溫度自動降載（≥85°C 小模型、≥90°C 延後
+  推論且不升級雲端）；讀不到負載/溫度 = `cannot_judge`，不代表閒置/安全。
+  AI 輸出需專家最終判斷，不取代專業判斷。
+- 證據/PMTiles 標示：`GET /api/evidence` 公布證據類別（observed/satellite/
+  model/registry/statistics/cannot_judge）；本套非 GIS 圖磚服務，PMTiles 不適用，明示 cannot_judge，不假造。
+- 離線行為：本機服務（127.0.0.1:8895）可離線啟動；CDN/圖磚/上游即時資料
+  需連網，斷網時可能空白、缺漏或過期，不得視為即時或安全結論
+  （cannot_judge ≠ 安全）。未提供 service worker（除非本套另有說明）。
+  Offline: local service starts offline; CDN/tiles/upstream data need connectivity.
+- 截圖：docs/screenshot.png（本批以本機 headless Chromium 重拍，見 FLAGSHIP-PARITY）。
+- 授權/作者：MIT · HHHuang。無密鑰、無個資；金鑰一律由使用者本機填入。

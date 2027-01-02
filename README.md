@@ -1,5 +1,8 @@
 # Taiwan Meeting Survey — Meetings, surveys and check-in in one system
 
+> **Maintenance status: frozen / 維護狀態：凍結。** No new features; security/dependency fixes only. For active development see [taiwan-meetings-zh-tw](https://github.com/thorughbred78ai-svg/taiwan-meetings-zh-tw) (Traditional Chinese meetings app). 本專案已凍結新功能，僅修安全與依賴問題；現役開發請見 [taiwan-meetings-zh-tw](https://github.com/thorughbred78ai-svg/taiwan-meetings-zh-tw)。
+
+
 > **Pain point:** Meeting admin spans forms, rooms and sign-in sheets. This manages meetings, surveys, check-in, rooms and statistics.
 
 [English](#english) | [繁體中文](#zh-tw)

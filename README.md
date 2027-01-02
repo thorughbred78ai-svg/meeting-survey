@@ -19,7 +19,7 @@
 
 # 會議調查管理系統 Meeting Survey System（Rust 版）
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/meeting-survey)](https://github.com/thorughbred78ai-svg/meeting-survey/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/meeting-survey)](https://github.com/thorughbred78ai-svg/meeting-survey/releases) [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 
 ![主畫面截圖 Screenshot](docs/screenshot.png)
 
@@ -31,7 +31,7 @@
 
 會議調查管理系統：會議建立、出席者/會議窗口/會議室管理、調查問卷、出席者填答、現場 QRCode 簽到、統計報表與儀表板。
 
-**創作者：HHHuang**，MIT 授權（見 [LICENSE](LICENSE)）。
+**創作者：HHHuang**，MIT OR Apache-2.0 雙授權（見 [LICENSE](LICENSE)）。
 
 ### 架構
 
